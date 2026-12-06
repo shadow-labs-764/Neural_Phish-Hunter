@@ -8,31 +8,10 @@ An AI-driven, privacy-first web application that analyzes URL lexical structures
 
 > **Deployment Status:** The live `nexus-lab.tech` cloud node has been decommissioned following project completion. The repository is maintained in an archived state and is fully operational in air-gapped localhost mode.
 
-<<<<<<< HEAD
-## 🌐 Live Demo
-
-try out the neural-phish_hunter application using this demo link: **[nexus-lab.tech](https://nexus-lab.tech)**
-
-## ✨ Key Features
-* **AI Lexical Analysis:** Utilizes a custom TF-IDF vectorizer and Logistic Regression model (Scikit-Learn) to score URLs instantly.
-* **Zero-Friction Public Interface:** A clean, "Public Trust" aesthetic for everyday users to scan URLs anonymously.
-* **Dual-Theme Architecture:** Client-side CSS variable toggle to switch between Public Trust and a high-contrast "Technocrat" aesthetic.
-* **Hidden Command Portal:** A clandestine, multi-tap developer portal granting access to historical scan logs via secure session cookies.
-* **Zero-Trust Infrastructure:** The MySQL database is completely isolated on a secondary Azure node, accessible only to the Node.js backend via an encrypted WireGuard (Tailscale) mesh.
-=======
 ---
->>>>>>> 8eab39d (Release v1.0.4: Stabilize auth/telemetry, sync dependencies, finalize docs)
 
 ## Architecture
 
-<<<<<<< HEAD
-## 🏗️ Architecture Overview
-This system operates on a multi-node distributed architecture:
-1. **Node 1 (API \u0026 ML Edge):** Hosts the Express API and the headless Python inference script. Routes incoming client requests, spawns the ML process, and returns the JSON autopsy.
-2. **Node 2 (The Vault):** A heavily restricted database instance stripped of its public IP. Only accepts port 3306 traffic originating from Node 1's specific `100.x.x.x` Tailscale IP.
-
-## 🚀 Development \u0026 Setup
-=======
 Neural Phish-Hunter uses a decoupled "Inside-Out" zero-trust architecture. External traffic terminates at Cloudflare's edge and routes through an encrypted tunnel to Nginx, while database telemetry travels exclusively over a private Tailscale WireGuard mesh.
 
 ```text
@@ -44,7 +23,6 @@ Neural Phish-Hunter uses a decoupled "Inside-Out" zero-trust architecture. Exter
                                               ├──> [Python AI Engine (scikit-learn)]
                                               └──(Tailscale Mesh)──> [MySQL: zero_trust_vault]
 ```
->>>>>>> 8eab39d (Release v1.0.4: Stabilize auth/telemetry, sync dependencies, finalize docs)
 
 ## Key Features
 
@@ -89,10 +67,6 @@ Neural Phish-Hunter uses a decoupled "Inside-Out" zero-trust architecture. Exter
    cd ..
    ```
 
-<<<<<<< HEAD
-## 🎓 Academic Context
-This project was developed as a Minor Project Submission for B.Tech CSE (Cybersecurity), focusing on secure web development, cross-process API orchestration, and zero-trust cloud deployment.
-=======
 4. **Configure Environment Variables**
 
    Create a `.env` file in the root directory:
@@ -124,4 +98,3 @@ This project was developed as a Minor Project Submission for B.Tech CSE (Cyberse
 * **Hybrid Feature Extraction:** Augment lexical tokenization with live host-based signals (WHOIS domain age, TLS certificate issuer, DNS TTL) and upgrade the classifier to **XGBoost** or **LightGBM** to reduce false positives on complex URLs.
 * **Browser Extension:** Expose the inference engine as a persistent FastAPI microservice paired with a lightweight browser extension that scores links on hover before navigation.
 * **Automated Retraining Pipeline:** Feed verified Operative C2 feedback back into the training dataset for periodic model weight updates.
->>>>>>> 8eab39d (Release v1.0.4: Stabilize auth/telemetry, sync dependencies, finalize docs)
