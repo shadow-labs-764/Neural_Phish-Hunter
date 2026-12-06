@@ -91,11 +91,3 @@ Neural Phish-Hunter uses a decoupled "Inside-Out" zero-trust architecture. Exter
    Access the interface at `http://localhost:3000`.
 
 ---
-
-## Future Plans (v2.0 Roadmap)
-
-* **Full Containerization:** Package the Express bridge, Python AI engine, and MySQL vault into a `docker-compose.yml` stack to eliminate cross-platform dependency drift (`scikit-learn` / `bcrypt` version mismatches).
-* **Hybrid Feature Extraction:** Augment lexical tokenization with live host-based signals (WHOIS domain age, TLS certificate issuer, DNS TTL) and upgrade the classifier to **XGBoost** or **LightGBM** to reduce false positives on complex URLs.
-* **Browser Extension:** Expose the inference engine as a persistent FastAPI microservice paired with a lightweight browser extension that scores links on hover before navigation.
-* **Automated Retraining Pipeline:** Feed verified Operative C2 feedback back into the training dataset for periodic model weight updates.
-
